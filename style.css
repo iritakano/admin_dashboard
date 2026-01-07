@@ -2,10 +2,20 @@
     box-sizing: border-box;
 }
 
+:root{
+    --red: #591427;
+    --beige: #d8d1c2;
+    --brown:#704d38;
+    --blue: #25344f;
+
+}
+
 body{
     margin: 0;
     padding: 0;
     font-size: 16px;
+    background-color: var(--beige);
+    font-family: quicksand;
 }
 
 .container{
@@ -16,9 +26,11 @@ body{
 
 .sidebar{
     grid-area: 1 / 1 / 6 / 2;
+    z-index: 1000;
     padding: 0 30px;
-    border-right: 1px solid black;
-
+    background-color: var(--red);
+    color: var(--beige);
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.55);
 }
 
 .sidebar-item{
@@ -26,7 +38,14 @@ body{
     flex-direction: row;
     align-items: center;
     gap: 15px;
-    
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+
+.sidebar-item:hover{
+    cursor:pointer;
+    color:#5f5b55;
+    transition: all 0.2s ease;
 }
 
 #dashboard{
@@ -45,7 +64,8 @@ body{
     padding: 10px 50px;
     display: grid;
     grid-template-rows: repeat(2, 1fr);
-    border-bottom: 1px solid black;
+    background-color: var(--brown);
+    color: var(--beige);
 }
 
 .header-top{
@@ -55,19 +75,36 @@ body{
     gap: 20px;
 }
 
+.header-top .name{
+    font-weight: bold;
+}
+
 .search-bar{
     display: flex;
     border: 1px solid black;
     width: 600px;
     height: 25px;
     border-radius: 15px;
-    padding: 10px;
+    padding: 15px;
     align-items: center;
     margin-right: 125px;
+    background-color: darkgrey;
+    color: black;
 }
 
 .header-top img{
     height: 40px;
+    border: 1px solid black;
+}
+
+.header-top i{
+    transition: all 0.2s ease; 
+}
+
+.header-top img:hover, .header-top i:hover{
+    cursor: pointer;
+    color:#5f5b55;
+    transition: all 0.2s ease;
 }
 
 .header-bottom{
@@ -81,10 +118,11 @@ body{
 
 .header-bottom img{
     height: 60px;
+    border: 1px solid black;
 }
 
 .name-intro{
-    margin-right: 400px;
+    margin-right: 380px;
 }
 
 .name-intro h3{
@@ -104,7 +142,17 @@ body{
 .header-buttons button{
     padding: 10px 20px;
     border-radius: 50px;
-    border: none;
+    border: 1px solid var(--beige);
+    background-color: var(--blue);
+    color: var(--beige);
+    transition: all 0.2s ease;
+}
+
+.header-buttons button:hover{
+    cursor:pointer;
+    background-color: #3a517c;
+    scale: 1.05;
+    transition: all 0.2s ease;
 }
 
 
@@ -115,6 +163,7 @@ body{
     grid-template-columns: repeat(4, 1fr);
     padding: 0 30px 50px 30px;
     margin-top: -20px;
+    background-color: var(--beige);
 }
 
 .projects-container{
@@ -136,10 +185,13 @@ body{
     display: flex;
     flex-direction: column;
     border-radius: 15px;
+    background-color: var(--blue);
+    color: var(--beige);
 }
 
 .project-name{
     font-weight: bold;
+    transition: all 0.2s ease;
 }
 
 .project-icons{
@@ -149,19 +201,25 @@ body{
 }
 
 
-
 .announcements-container, .trending-container{
     border: 1px solid black;
     border-radius: 15px;
     padding: 20px;
+    background-color: var(--brown);
+    color: var(--beige);
+}
+
+.announcement-name{
+    transition: all 0.2s ease;
 }
 
 .announcement p{
     font-size: 0.8rem;
 }
 
-
-
+.trending{
+    margin-top: 40px;
+}
 
 .account{
     display: grid;
@@ -175,12 +233,21 @@ body{
 .account img{
     grid-area: 1 / 1 / 3 / 2;
     height: 40px;
+    justify-self: center;
+    border: 1px solid black;
+}
+
+.account img:hover, .account-name:hover, .project-name:hover, .announcement-name:hover{
+    cursor:pointer;
+    color: #75736f;
+    transition: all 0.2s ease;
 }
 
 .account-name{
     grid-area: 1 / 2 / 2 / 4;
     margin: 0;
     font-weight: bold;
+    transition: all 0.2s ease;
 }
 
 .account-description{
@@ -193,3 +260,6 @@ body{
     font-size: 0.9rem;
 }
 
+img{
+    border-radius: 50%;
+}
